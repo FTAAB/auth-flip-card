@@ -1,0 +1,143 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Colorful Auth Card</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #8EC5FC, #E0C3FC);
+    }
+
+    .container {
+      perspective: 1000px;
+      width: 360px;
+      height: 440px;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.8s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card.flip {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      padding: 30px 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      backface-visibility: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .back {
+      transform: rotateY(180deg);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+      font-size: 0.95em;
+      box-shadow: inset 2px 2px 5px rgba(255,255,255,0.7), inset -2px -2px 5px rgba(0,0,0,0.1);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      font-weight: bold;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #5a67d8, #6b46c1);
+      transform: translateY(-2px);
+    }
+
+    .switch {
+      margin-top: 18px;
+      font-size: 0.9em;
+      color: #eee;
+      cursor: pointer;
+      text-decoration: underline;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .switch:hover {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="authCard">
+      <!-- Login Face -->
+      <div class="face front">
+        <h2>Welcome Back</h2>
+        <input type="email" placeholder="Your Email" />
+        <input type="password" placeholder="Password" />
+        <button>Login</button>
+        <div class="switch" onclick="flip()">New here? Create an account</div>
+      </div>
+      <!-- Register Face -->
+      <div class="face back">
+        <h2>Join Us</h2>
+        <input type="text" placeholder="Your Name" />
+        <input type="email" placeholder="Email" />
+        <input type="password" placeholder="Create Password" />
+        <button>Register</button>
+        <div class="switch" onclick="flip()">Already a user? Login</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function flip() {
+      document.getElementById('authCard').classList.toggle('flip');
+    }
+  </script>
+</body>
+</html>
